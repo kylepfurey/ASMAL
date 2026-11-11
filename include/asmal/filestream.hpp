@@ -12,13 +12,13 @@ namespace asmal {
     struct rodata final {
         /** The number of bytes in this data string. */
         const size length;
-        /** The null-terminated array of data. */
-        const byte data[];
+        /** The first byte in a null-terminated array of data. */
+        const byte data;
     };
 
     /** Maps files into memory for random access and iteration. */
     class filestream final {
-        /** Each file mapped in memory. */
+        /** Each mapped file in memory. */
         std::vector<mio::mmap_source> _files;
 
     public:
